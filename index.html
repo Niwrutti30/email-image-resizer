@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7fb" />
+    <meta name="description" content="Resize JPG and PNG images to 2000 x 2667 pixels without cropping." />
+    <title>Email Image Resizer — 2000 × 2667</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Email Image Resizer home">
+          <span class="brand-mark">IR</span>
+          <span>Email Image Resizer</span>
+        </a>
+        <span class="top-note"><span class="status-dot"></span> Browser-based processing</span>
+      </header>
+
+      <main class="page-shell">
+        <section class="intro">
+          <div class="eyebrow">EMAIL MARKETING WORKFLOW</div>
+          <h1>Perfectly sized images.<br /><span>Nothing important cropped.</span></h1>
+          <p>Resize your campaign images to the exact dimensions you need while keeping the entire original image intact.</p>
+          <div class="dimension-pill"><span class="dimension-icon">↗</span> OUTPUT SIZE <strong>2000 × 2667 px</strong></div>
+        </section>
+
+        <section class="workspace">
+          <div class="upload-panel" id="dropZone">
+            <input id="fileInput" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" multiple hidden />
+            <div class="upload-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15.5v3A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-3"/></svg>
+            </div>
+            <h2>Drop your images here</h2>
+            <p>or <button class="text-button" id="browseButton" type="button">browse files</button> from your computer</p>
+            <div class="upload-meta">JPG, JPEG, PNG <span>•</span> Multiple files supported</div>
+          </div>
+
+          <aside class="settings-panel">
+            <div class="panel-heading">
+              <div><span class="step-label">OUTPUT SETTINGS</span><h2>Resize preferences</h2></div>
+              <span class="lock-icon">✓</span>
+            </div>
+            <div class="setting-row">
+              <div><label>Width</label><span class="setting-hint">Fixed output width</span></div>
+              <div class="dimension-input">2000 <small>px</small></div>
+            </div>
+            <div class="setting-row">
+              <div><label>Height</label><span class="setting-hint">Fixed output height</span></div>
+              <div class="dimension-input">2667 <small>px</small></div>
+            </div>
+            <div class="setting-block">
+              <label for="formatSelect">Output format</label>
+              <select id="formatSelect">
+                <option value="image/jpeg">JPG</option>
+                <option value="image/png">PNG</option>
+              </select>
+            </div>
+            <div class="setting-block">
+              <label for="backgroundSelect">Canvas background</label>
+              <select id="backgroundSelect">
+                <option value="white">White</option>
+                <option value="transparent">Transparent (PNG only)</option>
+                <option value="custom">Custom colour</option>
+              </select>
+              <div class="custom-color-row" id="customColorRow" hidden>
+                <input id="backgroundColor" type="color" value="#ffffff" />
+                <span>Choose background colour</span>
+              </div>
+            </div>
+            <div class="setting-block quality-block">
+              <div class="quality-heading"><label for="qualityRange">JPG quality</label><strong id="qualityValue">92%</strong></div>
+              <input id="qualityRange" type="range" min="70" max="100" value="92" />
+              <div class="range-labels"><span>Smaller file</span><span>Higher quality</span></div>
+            </div>
+            <div class="preserve-note"><span>✓</span><div><strong>Fit — no cropping</strong><small>Original proportions are maintained. Empty canvas space is filled using your selected background.</small></div></div>
+          </aside>
+        </section>
+
+        <section class="results-section" id="resultsSection" hidden>
+          <div class="results-heading">
+            <div><span class="step-label">YOUR IMAGES</span><h2>Ready to resize <span id="fileCount">(0)</span></h2></div>
+            <button class="clear-button" id="clearButton" type="button">Clear all</button>
+          </div>
+          <div class="file-list" id="fileList"></div>
+          <div class="action-bar">
+            <div class="action-copy"><strong id="actionStatus">Your images are ready</strong><span>All processing happens locally in your browser.</span></div>
+            <div class="action-buttons">
+              <button class="secondary-button" id="resizeButton" type="button">Resize images</button>
+              <button class="primary-button" id="downloadAllButton" type="button" disabled>Download all ZIP <span>↓</span></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="how-it-works">
+          <div class="how-title"><span class="step-label">BUILT FOR CAMPAIGN ASSETS</span><h2>Designed to protect your creative</h2></div>
+          <div class="benefit-grid">
+            <article><span class="benefit-icon">◫</span><h3>No cropping</h3><p>Every edge and important visual element stays inside the final image.</p></article>
+            <article><span class="benefit-icon">⌁</span><h3>Aspect ratio preserved</h3><p>Images are scaled proportionally, never stretched or distorted.</p></article>
+            <article><span class="benefit-icon">◎</span><h3>Private processing</h3><p>Your files stay on your device. Nothing is uploaded to a server.</p></article>
+          </div>
+        </section>
+        <footer>EMAIL IMAGE RESIZER <span>·</span> 2000 × 2667 PX <span>·</span> MADE FOR BETTER CAMPAIGNS</footer>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
